@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MEETPICK - 모임 일정·정산을 한 곳에서</title>
+<meta name="theme-color" content="#3fc8a8">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<!-- 폰트(인터넷이 없으면 시스템 한글 폰트로 대신 보여요) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+
+<!-- CSS: 순서가 중요해요 (토큰 → 초기화 → 틀 → 공통 → 화면별 → 반응형) -->
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/pages/home.css">
+<link rel="stylesheet" href="css/pages/meeting.css">
+<link rel="stylesheet" href="css/pages/chat.css">
+<link rel="stylesheet" href="css/pages/settlement.css">
+<link rel="stylesheet" href="css/sidebar.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<aside class="sidebar" id="sidebar"></aside>   <!-- PC 왼쪽 메뉴 -->
+<main class="app" id="app"></main>             <!-- 화면이 그려지는 곳 -->
+<div class="toast" id="toast"></div>           <!-- 저장 성공 등 알림 -->
+<div id="modal"></div>                         <!-- 확인 창 -->
+
+<!-- JS: 서버/번들러 없이 열리도록 일반 script를 "의존 순서대로" 불러와요 (ES module 아님) -->
+<!-- 서버 저장(Firebase). firebase-config.js 에 설정값을 넣으면 켜지고, 비어 있으면 이 브라우저에만 저장돼요 -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="js/data/sampleData.js"></script>
+<script src="js/utils/date.js"></script>
+<script src="js/utils/dom.js"></script>
+<script src="js/utils/calculator.js"></script>
+<script src="js/utils/storage.js"></script>
+<script src="js/utils/ocr.js"></script>
+<script src="js/components/icons.js"></script>
+<script src="js/components/toast.js"></script>
+<script src="js/components/modal.js"></script>
+<script src="js/components/scrollRow.js"></script>
+<script src="js/components/calendar.js"></script>
+<script src="js/components/meetingCard.js"></script>
+<script src="js/components/header.js"></script>
+<script src="js/components/bottomNav.js"></script>
+<script src="js/components/sidebar.js"></script>
+<script src="js/router.js"></script>
+<script src="js/pages/login.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/meeting.js"></script>
+<script src="js/pages/schedule.js"></script>
+<script src="js/pages/chat.js"></script>
+<script src="js/pages/aiSummary.js"></script>
+<script src="js/pages/settlement.js"></script>
+<script src="js/pages/my.js"></script>
+<script src="js/utils/cloud.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
